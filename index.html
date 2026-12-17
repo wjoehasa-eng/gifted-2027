@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>2027 영재 업무 마스터플랜 v2</title>
+<title>2027 영재 업무 마스터플랜 v2.1</title>
 <meta name="theme-color" content="#3182f6">
-<meta name="description" content="2027학년도 문원초 영재학급 영재A 총괄 업무 마스터플랜 v2">
+<meta name="description" content="2027학년도 문원초 영재학급 영재A 총괄 업무 마스터플랜 v2.1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -369,7 +369,7 @@
     </div>
     <div id="listview" class="hide"></div>
     <footer>
-      2027학년도 문원초 영재학급 마스터플랜 v2 · 2027~2028 공휴일 및 정규수업 21일 반영.<br>
+      2027학년도 문원초 영재학급 마스터플랜 v2.1 · 2027~2028 공휴일 및 정규수업 21일 반영.<br>
       2027학년도 학사일정(재량휴업일·여름방학) 확정 후 5.12. 및 방학 전후 일정을 최종 확인하세요.
     </footer>
   </main>
@@ -557,7 +557,7 @@ var HOLIDAYS = {
   "2027-09-14":"추석연휴", "2027-09-15":"추석", "2027-09-16":"추석연휴",
   "2027-10-03":"개천절", "2027-10-04":"대체휴일", "2027-10-09":"한글날",
   "2027-10-11":"대체휴일", "2027-12-25":"성탄절", "2027-12-27":"대체휴일",
-  "2028-01-01":"신정", "2028-01-25":"설연휴", "2028-01-26":"설날", "2028-01-27":"설연휴"
+  "2028-01-01":"신정", "2028-01-26":"설연휴", "2028-01-27":"설날", "2028-01-28":"설연휴"
 };
 var CLASSES = {
   "2027-05-12":"수업1", "2027-05-19":"수업2", "2027-05-26":"산출물1",
@@ -812,8 +812,8 @@ var ITEMS = [
    g:"(연말 정리) 평가 기록부·출석부·수업일지 보관", w:"1월 중(금)",
    c:"2027년 결재 문서번호 메모를 앱에서 백업해 내년 대조용으로 보관.",
    dv:D.gi27},
-  {id:"m1-2", m:"2028-01", d:28, o:"A", t:"2028 운영계획서 초안(A↔B 숫자 합의)",
-   g:"(사전 준비) 2028학년도 운영계획서 초안", w:"1월 말(금)",
+  {id:"m1-2", m:"2028-01", d:31, o:"A", t:"2028 운영계획서 초안(A↔B 숫자 합의)",
+   g:"(사전 준비) 2028학년도 운영계획서 초안", w:"1월 말(월)",
    c:"시수·예산·지도교사 명단을 차년도 B와 먼저 합의.",
    dv:D.plan27, dp:D.planPdf, dr:D.r4566, drn:"2026 운영계획서"},
 
@@ -838,7 +838,7 @@ var WARNS = [
   {t:"학칙을 고치면 부칙에 시행일", b:"위원 임기를 1년에서 3년으로 바꾸면서 새 부칙을 넣지 않아, 가장 최근 부칙이 2022. 3. 8.로 남아 있었습니다.", e:"2026 운영계획서 학칙"},
   {t:"운영기간은 4월~11월", b:"2026학년도 운영계획서 본문은 '4월부터 12월까지'인데 같은 해 기안문 요약표는 '2026년 4월~11월'이었습니다. 수료식이 11월입니다.", e:"2026 4566 · 기안문"},
   {t:"발표 전 집계표 이중검증", b:"2025학년도에는 최종 발표를 앞두고 예비번호를 정정해 선정심사위원회를 다시 열었습니다(제7회·제8회). 회의록 일시도 2026년으로 잘못 적혀 있었습니다.", e:"2025 심사위원회 회의록"},
-  {n:1, t:"6월 설치승인서 연도(+1) 치환 오류 & 부칙 제15조 누락 금지", b:"2027년 6월 제출 초안에 학운위가 '2028.7월', 주석이 '2028.3.'으로 밀려 있었고 서식3 학칙 부칙 제15조가 빠져 있었음.", e:"2027 초안 교차검토"},
+  {n:1, t:"6월 설치승인서 연도(+1) 치환 오류 & 부칙 제15조 누락 금지", b:"2027년 6월 제출 초안에 학운위가 '2028.7월', 주석이 '2028.3.'으로 밀려 있었고 서식3 학칙 부칙 제15조가 빠져 있었음. 단, 이 서류의 대상 학년도는 2028학년도가 맞고, 학운위 예정일(2027.7월)·작성 기준(2027.3.)만 2027년임.", e:"2027 초안 교차검토"},
   {n:1, t:"만족도 설문지 초안 속 전년도 결과·응답 완전 삭제", b:"초안 파일 하단에 2026년 실제 구글폼 차트와 학생 서술형 응답, 학부모 2-1번 번호 중복(6번 2개)이 남아 있었음.", e:"2027 초안 교차검토"},
   {n:1, t:"추석·공휴일 일정 충돌 및 비공개(열람제한) 설정 준수", b:"2027.9.15.은 추석 당일(9.8.로 이동), 선발 사전점검표는 12.4. 시험 전 제출. 개인정보·보안서류 기안 시 반드시 비공개 설정.", e:"2027 달력·열람제한 대장"}
 ];
@@ -871,7 +871,7 @@ var MONTHS = [
 ];
 var WDAYS = ["일","월","화","수","목","금","토"];
 
-/* ---------------- 상태 & v1→v2 자동 마이그레이션 ---------------- */
+/* ---------------- 상태 저장 ---------------- */
 var KEY = "gifted2027.v2";
 var st = { done:{}, memos:{}, locks:{}, view:"cal", filter:"all", tab:"plan", q:"" };
 try {
@@ -883,13 +883,6 @@ try {
     st.locks = s.locks || {};
     st.view = s.view || "cal";
     st.filter = s.filter || "all";
-  } else {
-    var v1 = localStorage.getItem("gifted2027.v1");
-    if (v1) {
-      var s1 = JSON.parse(v1);
-      if (s1 && s1.done) st.done = s1.done;
-      save();
-    }
   }
 } catch(e) {}
 
@@ -928,27 +921,36 @@ function showToast(msg) {
   toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2200);
 }
 function copyText(txt, okMsg) {
-  var ta = document.createElement("textarea");
-  ta.value = txt;
-  ta.style.position = "fixed";
-  ta.style.opacity = "0";
-  document.body.appendChild(ta);
-  ta.focus();
-  ta.select();
-  try {
-    document.execCommand("copy");
-    showToast(okMsg || "클립보드에 복사되었습니다.");
-  } catch(e) {
-    showToast("복사에 실패했습니다.");
+  var msg = okMsg || "클립보드에 복사되었습니다.";
+  function legacyCopy() {
+    var ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, txt.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(e) { ok = false; }
+    document.body.removeChild(ta);
+    showToast(ok ? msg : "복사에 실패했습니다.");
   }
-  document.body.removeChild(ta);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function(){ showToast(msg); }, legacyCopy);
+  } else {
+    legacyCopy();
+  }
 }
 
 /* ---------------- 필터링 ---------------- */
 function matchesFilter(it) {
   var f = st.filter;
-  if (f === "A" && it.o !== "A") return false;
-  if (f === "B" && it.o !== "B") return false;
+  if (f === "A" && it.o !== "A" && it.o !== "AB") return false;
+  if (f === "B" && it.o !== "B" && it.o !== "AB") return false;
   if (f === "AB" && it.o !== "AB") return false;
   if (f === "warn" && !it.crit) return false;
   if (f === "secret" && !it.secret) return false;
@@ -969,7 +971,7 @@ function itemHTML(it) {
   var wd = itemWday(it);
   var memoVal = st.memos[it.id] || "";
 
-  var h = '<div class="item ' + cls + (st.done[it.id] ? ' done' : '') + '" id="c-' + it.id + '" data-id="' + it.id + '" data-ymd="' + itemDateStr(it) + '">';
+  var h = '<div class="item ' + cls + (st.done[it.id] ? ' done' : '') + '" data-id="' + it.id + '" data-ymd="' + itemDateStr(it) + '">';
   h += '<div class="irow">';
   h += '<div class="chk" role="checkbox" aria-checked="' + (st.done[it.id] ? "true" : "false") + '" data-chk="' + it.id + '" aria-label="완료 표시">'
      + '<svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
@@ -1082,7 +1084,7 @@ function buildList() {
     var doneN = all.filter(function(it){ return st.done[it.id]; }).length;
     out += '<section class="month" id="lsec-' + m[0] + '"><div class="mhead"><h2>' + m[3] + '</h2>'
          + '<span class="cnt">' + items.length + '</span>'
-         + '<span class="done">' + doneN + '/' + all.length + ' 완료</span></div>'
+         + '<span class="done" data-mdone="' + m[0] + '">' + doneN + '/' + all.length + ' 완료</span></div>'
          + '<div class="items">' + items.map(itemHTML).join("") + '</div></section>';
   });
   host.innerHTML = out;
@@ -1175,15 +1177,19 @@ function renderLocks() {
   document.getElementById("lockStat").textContent = gotCount + " / " + LOCKS.length + " 확보";
 }
 
+function cardInView(id) {
+  var scope = st.view === "cal" ? "#calendar" : "#listview";
+  return document.querySelector(scope + ' .item[data-id="' + id + '"]');
+}
 function scrollToCard(id) {
   if (st.tab !== "plan") switchTab("plan");
-  var el = document.getElementById("c-" + id);
+  var el = cardInView(id);
   if (!el) {
     st.filter = "all"; st.q = "";
     document.getElementById("searchInput").value = "";
     document.getElementById("searchClear").classList.remove("show");
     render();
-    el = document.getElementById("c-" + id);
+    el = cardInView(id);
   }
   if (el) {
     el.scrollIntoView({ behavior:"smooth", block:"center" });
