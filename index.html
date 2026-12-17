@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 영재 업무 마스터플랜</title>
+<meta name="theme-color" content="#3182f6">
+<meta name="description" content="2027학년도 문원초 영재학급 업무를 월별로 확인하는 달력형 체크리스트">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --blue:#3182f6; --blue-dark:#1b64da; --blue-soft:#e8f1fe;
+    --green:#00c471; --green-soft:#e6f9f0;
+    --amber:#f5a623; --amber-soft:#fff6e5;
+    --red:#f04452; --red-soft:#feecee;
+    --g900:#191f28; --g700:#4e5968; --g600:#6b7684; --g500:#8b95a1;
+    --g300:#d1d6db; --g200:#e5e8eb; --g100:#f2f4f6; --bg:#f7f8fa; --w:255,255,255;
+    --sd:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.05);
+  }
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--g900); font-size:15px; line-height:1.5;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(76px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  /* ---------- top ---------- */
+  header.top{padding:20px 0 8px}
+  .eyebrow{font-size:12.5px;font-weight:700;color:var(--blue);letter-spacing:.02em}
+  h1{font-size:23px;line-height:1.3;margin:6px 0 4px;letter-spacing:-.02em}
+  .sub{font-size:13.5px;color:var(--g600);margin:0}
+  /* summary */
+  .card{background:#fff;border-radius:18px;box-shadow:var(--sd);padding:16px}
+  .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 10px}
+  .num{background:#fff;border-radius:14px;padding:12px 8px;text-align:center;box-shadow:var(--sd)}
+  .num b{display:block;font-size:16px;letter-spacing:-.02em}
+  .num span{display:block;font-size:11px;color:var(--g600);margin-top:3px;line-height:1.3}
+  .roles{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .role{flex:1 1 200px;min-width:150px;border-radius:14px;padding:11px 13px;background:#fff;box-shadow:var(--sd)}
+  .role .tag{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:7px;margin-bottom:6px}
+  .role.a .tag{background:var(--blue-soft);color:var(--blue-dark)}
+  .role.b .tag{background:var(--green-soft);color:#0a8a52}
+  .role p{margin:0;font-size:12.5px;color:var(--g700);line-height:1.45}
+  /* progress */
+  .prog{background:#fff;border-radius:16px;box-shadow:var(--sd);padding:14px 16px;margin-bottom:14px}
+  .prog .row{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+  .prog .row b{font-size:14px}
+  .prog .row span{font-size:12.5px;color:var(--g600)}
+  .bar{height:10px;background:var(--g100);border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4e95ff,#3182f6);border-radius:99px;transition:width .35s ease}
+  .prog .mini{display:flex;gap:14px;margin-top:9px;font-size:12px;color:var(--g600)}
+  .prog .mini b{color:var(--g900)}
+  /* ---------- controls ---------- */
+  .stick{position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0 10px;margin:0 -16px;padding-left:16px;padding-right:16px}
+  .chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;border:0;background:#fff;color:var(--g700);font-size:13px;font-weight:700;
+        padding:9px 14px;border-radius:12px;box-shadow:var(--sd);cursor:pointer;font-family:inherit}
+  .chip[aria-pressed="true"]{background:var(--g900);color:#fff}
+  .chip.warn[aria-pressed="true"]{background:var(--amber);color:#fff}
+  .view{display:flex;gap:6px;margin-left:auto;background:#e9edf2;border-radius:12px;padding:3px}
+  .view button{border:0;background:transparent;font-size:12.5px;font-weight:800;color:var(--g600);
+    padding:7px 11px;border-radius:9px;cursor:pointer;font-family:inherit}
+  .view button[aria-pressed="true"]{background:#fff;color:var(--g900);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .stickrow{display:flex;align-items:center;gap:8px}
+  /* ---------- month ---------- */
+  .month{margin:18px 0 4px}
+  .mhead{display:flex;align-items:center;gap:10px;margin:22px 2px 10px}
+  .mhead h2{font-size:17px;margin:0;letter-spacing:-.02em}
+  .mhead .cnt{font-size:12px;font-weight:800;color:#fff;background:var(--blue);border-radius:99px;padding:2px 9px}
+  .mhead .done{font-size:12px;color:var(--g600);margin-left:auto}
+  .cal{background:#fff;border-radius:16px;box-shadow:var(--sd);padding:12px 10px 10px}
+  .calhead,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+  .calhead div{text-align:center;font-size:11px;font-weight:800;color:var(--g500);padding:2px 0 6px}
+  .calhead div:first-child{color:#e8606b}
+  .calhead div:last-child{color:#4e8bd6}
+  .cell{position:relative;aspect-ratio:1/1;border-radius:9px;display:flex;flex-direction:column;
+        align-items:center;justify-content:center;font-size:12px;color:var(--g700);gap:2px}
+  .cell.blank{visibility:hidden}
+  .cell.has{background:var(--blue-soft);color:var(--blue-dark);font-weight:800;cursor:pointer}
+  .cell.has.warnb{background:var(--amber-soft);color:#a2660a}
+  .cell.today{outline:2px solid var(--blue);outline-offset:-2px}
+  .cell .dot{width:4px;height:4px;border-radius:99px;background:currentColor;opacity:.9}
+  .cell.sun{color:#e8606b}
+  .cell.sun.has{background:var(--blue-soft);color:var(--blue-dark)}
+  /* ---------- item ---------- */
+  .items{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+  .item{background:#fff;border-radius:16px;box-shadow:var(--sd);padding:14px 14px 12px 16px;position:relative;overflow:hidden}
+  .item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--blue)}
+  .item.b::before{background:var(--green)}
+  .item.ab::before{background:#7c5cff}
+  .item.done{opacity:.62}
+  .item.flash{animation:fl .9s ease}
+  @keyframes fl{0%,100%{box-shadow:var(--sd)}30%{box-shadow:0 0 0 3px var(--blue)}}
+  .irow{display:flex;align-items:flex-start;gap:10px}
+  .chk{flex:0 0 auto;width:24px;height:24px;border-radius:8px;border:2px solid var(--g300);background:#fff;
+       cursor:pointer;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .chk svg{width:14px;height:14px;opacity:0;transform:scale(.6);transition:.15s}
+  .chk[aria-checked="true"]{background:var(--blue);border-color:var(--blue)}
+  .chk[aria-checked="true"] svg{opacity:1;transform:scale(1)}
+  .body{min-width:0;flex:1}
+  .line1{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px}
+  .who{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;letter-spacing:.01em}
+  .who.a{background:var(--blue-soft);color:var(--blue-dark)}
+  .who.b{background:var(--green-soft);color:#0a8a52}
+  .who.ab{background:#efeafe;color:#5a3ee0}
+  .date{font-size:12.5px;font-weight:800;color:var(--g900)}
+  .title{font-size:14.5px;font-weight:700;letter-spacing:-.01em;margin:0 0 3px}
+  .item.done .title{text-decoration:line-through;text-decoration-color:var(--g300)}
+  .gi{font-size:12.5px;color:var(--g600);margin:0 0 8px}
+  .gi b{color:var(--g700);font-weight:700}
+  .warnbox{display:flex;gap:6px;background:var(--amber-soft);border-radius:10px;padding:8px 10px;margin:0 0 9px;
+           font-size:12.5px;color:#8a5a06;line-height:1.42}
+  .warnbox i{font-style:normal}
+  .links{display:flex;gap:7px;flex-wrap:wrap}
+  .lnk{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:12.5px;font-weight:700;
+       padding:8px 11px;border-radius:10px;background:var(--g100);color:var(--g700)}
+  .lnk.primary{background:var(--blue);color:#fff}
+  .lnk:active{transform:scale(.98)}
+  /* ---------- warn list ---------- */
+  .wcard{background:#fff;border-radius:16px;box-shadow:var(--sd);padding:15px 16px;margin-bottom:10px}
+  .wnum{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;
+        background:var(--red-soft);color:var(--red);font-size:12px;font-weight:900;margin-right:8px}
+  .wcard h3{font-size:14.5px;margin:0 0 6px;display:flex;align-items:center;letter-spacing:-.01em}
+  .wcard p{margin:0;font-size:13px;color:var(--g700);line-height:1.5}
+  .wcard .ev{display:block;margin-top:7px;font-size:12px;color:var(--g500)}
+  /* ---------- lock list ---------- */
+  .lockhead{background:#fff;border-radius:16px;box-shadow:var(--sd);padding:16px;margin-bottom:12px}
+  .lockhead h2{font-size:16px;margin:0 0 6px}
+  .lockhead p{margin:0;font-size:13px;color:var(--g700);line-height:1.5}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  .tblwrap{background:#fff;border-radius:16px;box-shadow:var(--sd);overflow:hidden}
+  th,td{padding:10px 10px;text-align:left;border-bottom:1px solid var(--g100);vertical-align:top}
+  th{background:var(--g100);font-size:11.5px;color:var(--g600);font-weight:800;white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  /* ---------- bottom nav ---------- */
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);
+    backdrop-filter:blur(8px);border-top:1px solid var(--g200);
+    padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+  nav.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  nav.tabs button{border:0;background:transparent;font-family:inherit;font-size:11px;font-weight:700;color:var(--g500);
+    display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border-radius:12px;cursor:pointer}
+  nav.tabs button span{font-size:18px;line-height:1}
+  nav.tabs button[aria-selected="true"]{color:var(--blue)}
+  .hide{display:none!important}
+  footer{padding:26px 0 8px;font-size:11.5px;color:var(--g500);line-height:1.6;text-align:center}
+  @media (max-width:380px){ .nums{grid-template-columns:repeat(2,1fr)} }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">2027학년도 · 영재A 총괄</div>
+    <h1>영재 업무 마스터플랜</h1>
+    <p class="sub">문원초 영재학급 · 2027년 3월 ~ 2028년 2월</p>
+  </header>
+
+  <div class="nums">
+    <div class="num"><b>90</b><span>연간 수업시간</span></div>
+    <div class="num"><b>67h↑</b><span>수료 기준</span></div>
+    <div class="num"><b>397,000</b><span>1인당 연간(원)</span></div>
+    <div class="num"><b>20명</b><span>1학급 정원</span></div>
+  </div>
+
+  <div class="roles">
+    <div class="role a"><span class="tag">영재 A · 내 할 일</span><p>총괄 · 운영계획 · 개강식/수료식 · 외부기관 추천 · 만족도 · 기록</p></div>
+    <div class="role b"><span class="tag">영재 B · 챙길 일</span><p>예산 발의서 · 교육비 징수 · 지도강사비 · 선발계획 · 책자/영상</p></div>
+  </div>
+
+  <div class="prog">
+    <div class="row"><b>진행률</b><span id="ptxt">0 / 0 완료</span></div>
+    <div class="bar"><i id="pbar"></i></div>
+    <div class="mini">
+      <div>A <b id="pa">0</b></div>
+      <div>B <b id="pb">0</b></div>
+      <div>실수방지 <b id="pw">0</b></div>
+      <div style="margin-left:auto"><a href="#" id="reset" style="color:var(--g500);text-decoration:none">기록 초기화</a></div>
+    </div>
+  </div>
+
+  <div class="stick">
+    <div class="stickrow">
+      <div class="chips" id="filters">
+        <button class="chip" data-f="all" aria-pressed="true">전체</button>
+        <button class="chip" data-f="A" aria-pressed="false">영재 A</button>
+        <button class="chip" data-f="B" aria-pressed="false">영재 B</button>
+        <button class="chip warn" data-f="warn" aria-pressed="false">⚠️ 실수방지</button>
+        <button class="chip" data-f="todo" aria-pressed="false">안 한 것만</button>
+      </div>
+    </div>
+    <div class="stickrow" style="margin-top:8px">
+      <div class="view" id="viewtoggle">
+        <button data-v="cal" aria-pressed="true">📅 달력</button>
+        <button data-v="list" aria-pressed="false">📋 리스트</button>
+      </div>
+      <div style="margin-left:auto;font-size:12px;color:var(--g500)" id="shown"></div>
+    </div>
+  </div>
+
+  <!-- ================= PLAN ================= -->
+  <main id="tab-plan">
+    <div id="calendar"></div>
+    <div id="listview" class="hide"></div>
+    <footer>
+      일정은 2027년 실제 요일과 2027년 공휴일(5.5. 어린이날, 9.14.~16. 추석 연휴)을 반영한 잠정안입니다.<br>
+      2027학년도 학사일정(여름방학·재량휴업일) 확정 후 다시 확인하세요.
+    </footer>
+  </main>
+
+  <!-- ================= WARN ================= -->
+  <main id="tab-warn" class="hide">
+    <div class="lockhead">
+      <h2>🚨 실수 방지 12계명</h2>
+      <p>2024~2026학년도 실제 기안문·안내장·계획서에서 확인된 오류 12건을 그대로 체크리스트로 옮겼습니다. 결재 전에 이 12개만 훑으면 3년간 반복된 사고는 막을 수 있습니다.</p>
+    </div>
+    <div id="warnlist"></div>
+  </main>
+
+  <!-- ================= LOCK ================= -->
+  <main id="tab-lock" class="hide">
+    <div class="lockhead">
+      <h2>🔒 열람제한 해제 요청 목록</h2>
+      <p>3개년 폴더에 원본이 없는 기안 14건입니다. 13건이 점검표·보안서·발달기록부·만족도 같은 정형 행정서식이라, 이것만 풀리면 2027년에 그대로 반복되는 4종 서식을 한 번에 확보합니다.<br>행정실 또는 전임자에게 이 표를 그대로 보내 요청하세요.</p>
+    </div>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>연도</th><th>문서번호</th><th>제목</th><th>시기</th></tr></thead>
+        <tbody id="lockbody"></tbody>
+      </table>
+    </div>
+    <footer>요청 1순위: ① 6월 운영 현황 자체점검표 ② 12월 선발 사전점검표 ③ 보안서 등 확인서 ④ 영재성발달기록부 ⑤ 만족도 조사 결과 제출</footer>
+  </main>
+</div>
+
+<nav class="tabs">
+  <div class="in">
+    <button data-t="plan" aria-selected="true"><span>📅</span>플랜</button>
+    <button data-t="warn" aria-selected="false"><span>🚨</span>실수방지</button>
+    <button data-t="lock" aria-selected="false"><span>🔒</span>열람제한</button>
+  </div>
+</nav>
+
+<script>
+/* ---------------- 드라이브 링크 ---------------- */
+var F27 = "1MZ_Nvk5_ij2_vxyh4R_mft2xgL8cJvLT";
+var D = {
+  plan27:    "12yMg-0EZ6hcERq1kZPbMCh6bgNeOEwG8",
+  planPdf:   "1axaRRUDf-agps4CS9c1uxme57TkLT7cJ",
+  open27:    "1NLoj7x3e9UesAX4hA_JBma-JkHhz_LbH",
+  openL27:   "1VgOXcyjVOoyBEEhccQUiuQg7CDkpI_KG",
+  install27: "1feRVQ3WkiQwn8Z_nvaoFYZDyZxaf0_Vs",
+  survey27:  "1cyRATwrUelYGf5Uyc_Cgd5xxKzbQFK76",
+  end27:     "1MwVyX-I3cPDwuyg5aCAd3VBZ075Niqj-",
+  endL27:    "1M7bVur2OpFFIPjx1hZY_yHUsqEV7FE1O",
+  gi27:      "1Rvi6etZFTrZkNoJ2a2-F7yZJXYq80yli",
+  bnum27:    "1GXNTl8rCIToLG5s_-Ll1zNC4H2VJLDyI",
+  /* 2026 참고 원본 */
+  r4566:  "14lHdhSB07hx4Q0BMa7wj_umGxO2ROabt",
+  r5465a: "1thFisvDonVZSPAGJKS27kV71o0i_0t0S",
+  r5465b: "1eHVRG6VAS0caMjaZat4KAk_xch6EecoT",
+  r9727:  "17qDtgmCjKFZgAmQQpOXnenx4IBaMKeXP",
+  r17740: "1y7YsAiIkuWZIs_FIHAyCSxaLhdhT0W2r",
+  r16484a:"1EIJacVt5tmVw1MxQ4Kx2CsqeG_YcUUpf",
+  r16484b:"1GD5F-eoSDg1rjU4qUi9JRzHfWWNHX4eh",
+  r4868:  "1LQ6n1eJEhN75EzZTIYirfngbJ2d630RV",
+  r6132:  "1jP8G5vO5PfxpspiYEvPRFa0CLcr61Lml",
+  r14288: "1U62tsdDxu6gEglxpvc2MdmK38wyB7TwR",
+  r14586: "1MfZvq5fmmPmJaa2YDJcg8r-Lr7ArCwHr",
+  r18466: "1AxN-8thKx-kqWaYahw1sMTSBgn5dIumH",
+  r12687: "1buifMyV-tzWTAJDv2tnIDRzlum-4KHks",
+  r18015: "1cToprRwGHVkJ7PLQ3jy0Lnj2z6ZDM9oS",
+  r16891: "1wFvC46o3pT7H3_035JsSiaAW-T_bFh1r",
+  r14580: "1CNoqQku1EmfnHB7JrIJj3AAQwedRx8HB",
+  r3819:  "1liO__TDft1CLdLMEbXq0szpQjvBNejJ_",
+  r4612:  "1jwUE53BMO9al0Ygr0oTzpLnkmCiEtHli"
+};
+function drv(id){ return "https://drive.google.com/file/d/"+id+"/view"; }
+function folderUrl(){ return "https://drive.google.com/drive/folders/"+F27; }
+
+/* ---------------- 할 일 데이터 ---------------- */
+/* o: A | B | AB   d: 일(해당 월)   g: 기안문 제목   w: 시기   c: 실수방지 포인트 */
+var ITEMS = [
+ {id:"m3-1", m:"2027-03", d:2,  o:"A", t:"위원 위촉·학칙 정비 확인", g:"(기안 아님) 학칙 부칙·선정심사위원회 구성 확인", w:"3월 1주",
+  c:"학칙에 부칙 제15조(2027. 3. 1. 시행)를 넣었는지. 위원 임기 3년, 위원 4~9명.", dv:D.plan27, dr:D.r4566, drn:"2026 운영계획서"},
+ {id:"m3-2", m:"2027-03", d:5,  o:"A", t:"운영계획서 결재", g:"2027학년도 문원초 영재학급 운영계획서", w:"3월 1주",
+  c:"시수 84/90시간, 예산 7,940,000원, 운영기간 4월~11월. B 발의서와 같은 숫자여야 함.", dv:D.plan27, dr:D.r4566, drn:"2026 운영계획서"},
+ {id:"m3-3", m:"2027-03", d:10, o:"A", t:"제1회 선정심사위원회", g:"2027학년도 제1회 영재교육대상자 선정심사위원회 회의 결과 보고", w:"3월 2주",
+  c:"회의 전에 위촉장을 먼저 받아야 함. 입학 허가(안)·예산(안)을 함께 심의.", dv:D.gi27, dr:D.r14580, drn:"2026 회의록"},
+ {id:"m3-4", m:"2027-03", d:12, o:"A", t:"안양과천교육원 대상자 추천", g:"2027학년도 경기도안양과천교육지원청부설영재교육원 영재교육대상자 선발 추천", w:"3월 1~2주",
+  c:"교육청 안내공문 접수 즉시. GED 교사 [즉시추천], 희망자 전원 추천.", dv:D.gi27, dr:"", drn:""},
+ {id:"m3-5", m:"2027-03", d:31, o:"B", t:"예산 발의서(학운위 심의안건)", g:"2027학년도 문원초영재학급 운영계획 및 교육비 수익자부담 예산안, 규정(안) 심의안건 제출", w:"3월 말",
+  c:"A 운영계획서와 시수·예산·지도교사 완전 일치. 1인당 칸이 비어 있지 않은지.", dv:D.bnum27, dr:D.r4868, drn:"2026 발의안"},
+
+ {id:"m4-1", m:"2027-04", d:2,  o:"A", t:"미래과학교육원 활동승인", g:"2027학년도 미래과학교육원부설영재교육원 영재교육대상자 활동 승인", w:"4월 1주",
+  c:"교육기간 4월 첫 주~11월 말, 장소 경기과학고 SRC 2층. 대상 인원 확인.", dv:D.gi27, dr:"", drn:""},
+ {id:"m4-2", m:"2027-04", d:14, o:"A", t:"개강식 가정통신문 발송", g:"2027학년도 문원초영재학급 개강식 가정통신문 발송", w:"4월 2주 (4. 14.)",
+  c:"14:30~16:30 한 가지 시간으로. 회신 기한 4. 21.(수).", dv:D.openL27, dr:D.r5465b, drn:"2026 안내장"},
+ {id:"m4-3", m:"2027-04", d:14, o:"A", t:"2부 특강 강사 협조 요청", g:"2027학년도 문원초영재학급 프로젝트학습 특강 강사 지원 협조 요청", w:"4월 2주",
+  c:"강사·일시·주제가 개강식 계획서 2부와 같아야. 2026년은 14:00~16:40으로 어긋났음.", dv:D.open27, dr:D.r5465a, drn:"2026 개강식 계획"},
+ {id:"m4-4", m:"2027-04", d:20, o:"B", t:"1학기 교육비 징수 요청", g:"2027 문원초영재학급 1학기 교육비 징수 요청", w:"4월 중순",
+  c:"397,000÷2=198,500원. 개강식 전 납부. 예산 네 항목 합 7,940,000원(660,000 확인).", dv:D.bnum27, dr:D.r6132, drn:"2026 1학기 안내장"},
+ {id:"m4-5", m:"2027-04", d:28, o:"A", t:"개강식", g:"2027학년도 문원초영재학급 개강식", w:"4. 28.(수) 14:30",
+  c:"인정서·위촉장·명찰·플루터. 1부 14:30~15:00 / 2부 15:00~16:30.", dv:D.open27, dr:D.r5465a, drn:"2026 개강식 계획"},
+
+ {id:"m5-1", m:"2027-05", d:12, o:"A", t:"첫 수업 (5.5. 어린이날)", g:"", w:"5. 12.(수)",
+  c:"4월 28일 개강식 → 5월 12일 첫 수업. 수업일 21일을 확보했는지.", dv:D.plan27, dr:D.r4566, drn:"2026 연간 수업계획"},
+ {id:"m5-2", m:"2027-05", d:26, o:"A", t:"산출물 연구 1 (프로젝트 2시간)", g:"", w:"5. 26.(수)",
+  c:"프로젝트 8시간은 산출물 연구 8회(2+1+1+1+1+1+1)로 배치. 지도교사 5명 배분 확인.", dv:D.plan27, dr:D.r4566, drn:"2026 연간 수업계획"},
+ {id:"m5-3", m:"2027-05", d:28, o:"A", t:"(해당 시) 제2회 심사위원회", g:"2027학년도 제2회 영재교육대상자 선정심사위원회 회의 결과 보고(영재 포기 및 입학 건)", w:"5월 중",
+  c:"결원 발생 때만. 총 수업시수 10% 미만 시점까지만 예비합격자 충원.", dv:D.gi27, dr:D.r14580, drn:"2026 회의록"},
+
+ {id:"m6-1", m:"2027-06", d:9,  o:"A", t:"2028학년도 설치·운영 승인 계획 제출", g:"[제출] 2028학년도 영재교육기관 설치(폐지)·운영 승인 계획 제출", w:"6월 초 (교육청 기한)",
+  c:"학운위 심의일이 지난 연도로 남지 않게. 예산 7,940천원(8,700 아님). 수업시간 13:50~16:30.", dv:D.install27, dr:D.r9727, drn:"2027 설치 서류"},
+ {id:"m6-2", m:"2027-06", d:16, o:"A", t:"운영 현황 자체점검표 제출", g:"[제출] 2027학년도 영재교육기관 운영 현황 점검 안내 및 자체점검표 제출", w:"6월 중",
+  c:"서식이 3년 연속 열람제한. 전임자·행정실에서 서식을 먼저 받아 둘 것.", dv:D.gi27, dr:"", drn:""},
+ {id:"m6-3", m:"2027-06", d:30, o:"B", t:"2차 추경 예산 요구서", g:"2027학년도 2차 추경 예산 요구서(영재학급)", w:"6월 말",
+  c:"A가 집행한 물품 잔액을 넘겨야 함. 3개년 모두 강사비·교육자료비 감액 → 산출물발표회비 증액.", dv:D.gi27, dr:"", drn:""},
+
+ {id:"m7-1", m:"2027-07", d:21, o:"A", t:"여름방학 전 마지막 수업", g:"", w:"7. 21.(수)",
+  c:"8월 25일 재개. 여름방학 일정 확정 후 재확인.", dv:D.plan27, dr:D.r4566, drn:"2026 연간 수업계획"},
+ {id:"m7-2", m:"2027-07", d:28, o:"B", t:"1학기 지도강사비 지급", g:"2027학년도 1학기 문원초 영재학급 지도강사비 지급", w:"7~8월",
+  c:"A의 출석부·수업일지가 근거. A는 강사비 대상이 아님(2025년부터).", dv:D.bnum27, dr:D.r12687, drn:"2026 1학기 내역"},
+ {id:"m7-3", m:"2027-07", d:29, o:"A", t:"여름 물품·2학기 준비물", g:"2027 영재학급 운영 물품 구입", w:"7~8월",
+  c:"수업 준비물은 B 집행. A는 개강식·수료식·운영 물품만. 중복 품의 금지.", dv:D.gi27, dr:"", drn:""},
+
+ {id:"m8-1", m:"2027-08", d:25, o:"A", t:"2학기 수업 재개", g:"", w:"8. 25.(수)",
+  c:"수료식 11. 10.까지 남은 수업일 확인.", dv:D.plan27, dr:D.r4566, drn:"2026 연간 수업계획"},
+
+ {id:"m9-1", m:"2027-09", d:15, o:"A", t:"제1회 심사위원회 (2028 선발 기준)", g:"2027학년도 제1회 영재교육대상자 선정심사위원회 회의 결과 보고", w:"9월 중순",
+  c:"선발 인원 20명·영재성검사 100%·예비 4명·사회통합 2명 이내를 심의.", dv:D.gi27, dr:D.r14580, drn:"2026 회의록"},
+ {id:"m9-2", m:"2027-09", d:21, o:"B", t:"2학기 교육비 징수 요청", g:"2027 문원초영재학급 2학기 교육비 징수 요청", w:"9월 중순",
+  c:"제목·본문·기한 세 곳 모두 2학기인지. 붙임 이름도 2학기. 산출물 항목 660,000원.", dv:D.bnum27, dr:D.r14288, drn:"2026 2학기 안내장"},
+ {id:"m9-3", m:"2027-09", d:22, o:"B", t:"2028학년도 선발 공고", g:"2028학년도 문원초등학교영재학급 영재교육대상자 선발 계획", w:"9. 22.(수) 공고",
+  c:"선발계획서 시수를 84·90·67시간으로. 2026년 문서는 80·86·76시간으로 남아 있었음.", dv:D.bnum27, dr:D.r14586, drn:"2027 선발계획서"},
+ {id:"m9-4", m:"2027-09", d:23, o:"A", t:"경기예술고등학교 지원자 추천", g:"2028학년도 경기예술고등학교 영재학급 지원자 추천", w:"9월 하순",
+  c:"2026년에 처음 생긴 업무. 사회통합전형 대상자 서류 기한 확인.", dv:D.gi27, dr:"", drn:""},
+
+ {id:"m10-1", m:"2027-10", d:8,  o:"A", t:"선발개요·도구 신청 데이터취합 승인", g:"[2028학년도 영재교육대상자 선발개요 및 선발도구 신청 제출] 데이터취합 제출 승인 요청", w:"10월 초",
+  c:"2026년에는 A가 결재(2024·2025년은 B). 2027년 담당 구분을 B와 먼저 합의.", dv:D.gi27, dr:"", drn:""},
+ {id:"m10-2", m:"2027-10", d:25, o:"B", t:"원서접수 (10. 25.~10. 29.)", g:"2028학년도 문원초등학교영재학급 영재교육대상자 선발 계획", w:"10. 25.(월)~10. 29.(금)",
+  c:"GED 학생 ID로 접수, 사진 미첨부 시 접수 지연. 지원서 출력본 제출 안내.", dv:D.bnum27, dr:D.r14586, drn:"2027 선발계획서"},
+ {id:"m10-3", m:"2027-10", d:25, o:"A", t:"수료식 가정통신문 발송", g:"2027학년도 문원초영재학급 수료식 및 산출물발표회 가정통신문 발송", w:"10월 하순",
+  c:"11. 10.(수) 14:20~16:00. 회신 기한 11. 3.(수).", dv:D.endL27, dr:D.r16484b, drn:"2026 안내장"},
+ {id:"m10-4", m:"2027-10", d:26, o:"A", t:"수료대상자 명단 보고", g:"2027학년도 문원초영재학급 수료대상자 명단 보고", w:"10월 하순",
+  c:"관련문서는 수료식 계획(2026년에는 개강식 5465로 잘못 적혀 있었음). 67시간 기준.", dv:D.gi27, dr:D.r16484a, drn:"2026 수료식 계획"},
+ {id:"m10-5", m:"2027-10", d:27, o:"A", t:"(B) 희성초발명교육센터 추천 일정 확인", g:"2028학년도 희성초발명교육센터 교육대상자 추천 명단 제출", w:"10월",
+  c:"B 담당. A는 일정·대상 학년만 확인.", dv:D.bnum27, dr:"", drn:""},
+
+ {id:"m11-1", m:"2027-11", d:3,  o:"A", t:"(B) 산출물 책자 인쇄 완료 확인", g:"2027 영재학급 창의적 산출물 보고서 책자 구입", w:"11월 초",
+  c:"수료식 전 인쇄 완료. 견적·납품일 확인(2026년 책자비 510,000원).", dv:D.bnum27, dr:D.r16891, drn:"2026 책자 기안"},
+ {id:"m11-2", m:"2027-11", d:10, o:"A", t:"수료식·산출물발표회", g:"2027 문원초영재학급 수료식 및 산출물발표회 계획", w:"11. 10.(수) 14:20",
+  c:"수료증 20명·이수 90시간. 심사표(자기주도 20·창의 30·문제해결 30·발표 20).", dv:D.end27, dr:D.r16484a, drn:"2026 수료식 계획"},
+ {id:"m11-3", m:"2027-11", d:10, o:"A", t:"수료식 물품 구입", g:"2027 수료식 및 산출물 발표회 물품 구입", w:"11월 1~2주",
+  c:"관련문서는 수료식 계획. A는 행사 물품, 수료식 선물은 B.", dv:D.gi27, dr:"", drn:""},
+ {id:"m11-4", m:"2027-11", d:17, o:"A", t:"만족도 설문 실시", g:"2027학년도 문원초영재학급 만족도 조사 실시", w:"수료식 직후",
+  c:"설문지에 2024·2025년 문구가 남지 않게. QR + e알리미.", dv:D.survey27, dr:D.r17740, drn:"2026 설문 결과"},
+ {id:"m11-5", m:"2027-11", d:24, o:"A", t:"만족도 결과 보고·교육청 제출", g:"2027학년도 문원초영재학급 만족도 조사 결과 보고", w:"11월 하순",
+  c:"응답자 수(학생·학부모)를 적기. 제출처는 안내공문 확인(1~2건).", dv:D.survey27, dr:D.r17740, drn:"2026 설문 결과"},
+ {id:"m11-6", m:"2027-11", d:26, o:"A", t:"미래과학교육원 추천 회신", g:"[회신] 2028학년도 경기도교육청미래과학교육원부설영재교육원 지원자 추천", w:"11월 하순",
+  c:"학교추천위원회 생략, 학교장 추천. 인원 확인.", dv:D.gi27, dr:"", drn:""},
+ {id:"m11-7", m:"2027-11", d:30, o:"B", t:"2학기 지도강사비 지급", g:"2027학년도 2학기 문원초 영재학급 지도강사비 지급", w:"11월",
+  c:"10월 중 제출이 원칙. 11월로 밀리면 12월 추경과 겹침.", dv:D.bnum27, dr:D.r18015, drn:"2026 2학기 기안"},
+
+ {id:"m12-1", m:"2027-12", d:3,  o:"B", t:"영재성 검사 고사장 준비", g:"2028학년도 영재교육대상자 선발 영재성 검사 고사장 준비", w:"12. 3.(금)",
+  c:"2실(2-6·2-7), 실당 20명 이내, 1m 간격, 감독 5명. A가 배정 확정.", dv:D.bnum27, dr:D.r18466, drn:"2027 선발평가계획"},
+ {id:"m12-2", m:"2027-12", d:4,  o:"B", t:"영재성 검사 시행 (토)", g:"2028학년도 문원초등학교영재학급 교육대상자 선발을 위한 영재성 검사 실시 계획", w:"12. 4.(토) 10:00",
+  c:"9:40까지 입실 완료. 수험표는 12. 1. 이후 GED에서 출력.", dv:D.bnum27, dr:D.r18466, drn:"2027 선발평가계획"},
+ {id:"m12-3", m:"2027-12", d:7,  o:"B", t:"결과표 작성·교차검증", g:"(기안 아님) 영재성 검사 결과표", w:"12. 7.(화)",
+  c:"합계·평균·소수 첫째 자리를 두 사람이 각각 계산해 대조. 동점자 처리 순서 확인.", dv:D.bnum27, dr:"", drn:""},
+ {id:"m12-4", m:"2027-12", d:14, o:"A", t:"제2회 심사위원회 (최종 합격)", g:"2027학년도 제2회 영재교육대상자 선정심사위원회 회의 결과 보고", w:"12. 14.(화)",
+  c:"2025년에는 발표 직전 예비번호를 정정해 다시 심의한 사례가 있음. 집계표 이중검증.", dv:D.gi27, dr:D.r14580, drn:"2026 회의록"},
+ {id:"m12-5", m:"2027-12", d:15, o:"A", t:"선발 사전점검표 제출", g:"[제출] 2028학년도 영재교육대상자 선발(12월 선발)기관 선발 사전점검표 제출", w:"12월 중",
+  c:"서식이 3년 연속 열람제한. 11월에 미리 확보.", dv:D.gi27, dr:"", drn:""},
+ {id:"m12-6", m:"2027-12", d:15, o:"A", t:"보안서 등 확인서 제출", g:"[제출] 영재교육대상자 선발도구 보안서류 제출", w:"12월 중",
+  c:"선발도구 보안서·확인서. 스캔본 첨부.", dv:D.gi27, dr:"", drn:""},
+ {id:"m12-7", m:"2027-12", d:10, o:"A", t:"영재성발달기록부 작성 완료 보고", g:"2027학년도 영재성발달기록부 기록 작성 완료 보고", w:"11월 하순~12월 초",
+  c:"3년 연속 원본 없음. GED 입력 절차를 10월에 미리 확인.", dv:D.gi27, dr:"", drn:""},
+ {id:"m12-8", m:"2027-12", d:20, o:"B", t:"4차 추경 예산 요구서", g:"2027학년도 4차 추경 예산 요구서(영재학급)", w:"12월 중",
+  c:"A가 집행한 물품·행사비 잔액을 B에게 넘겨야 함.", dv:D.gi27, dr:"", drn:""},
+ {id:"m12-9", m:"2027-12", d:28, o:"B", t:"최종 합격자 발표·교육비 정산", g:"2028학년도 문원초등학교영재학급 영재교육대상자 최종 합격자 발표", w:"12. 28.(화) 10:00",
+  c:"GED 공고. 학부모 문의는 총괄(A)에게 옴. 10원 이하 잔액은 불우이웃돕기.", dv:D.gi27, dr:"", drn:""},
+
+ {id:"m1-1", m:"2028-01", d:15, o:"A", t:"2027 결산·문서 정리", g:"", w:"1월",
+  c:"평가 기록부·출석부·수업일지 보관. 내년 대조용으로 올해 결재본 번호를 적어 두기.", dv:D.gi27, dr:"", drn:""},
+ {id:"m1-2", m:"2028-01", d:29, o:"A", t:"2028 운영계획서 초안(A↔B 숫자 합의)", g:"(기안 아님) 2028학년도 운영계획서 초안", w:"1~2월",
+  c:"시수·예산·지도교사 명단을 B와 먼저 맞추기. 3월 첫 주 결재.", dv:D.plan27, dr:D.r4566, drn:"2026 운영계획서"},
+
+ {id:"m2-1", m:"2028-02", d:25, o:"A", t:"2028 개강식·수료식 일정 확정", g:"", w:"2월",
+  c:"개강식은 4월 넷째 주 수요일, 수료식은 11월 둘째 주 수요일 기준.", dv:D.plan27, dr:D.r4566, drn:"2026 운영계획서"},
+ {id:"m2-2", m:"2028-02", d:26, o:"A", t:"열람제한 4종 서식 확보", g:"(기안 아님) 자체점검표·사전점검표·보안서·발달기록부 서식", w:"2월",
+  c:"6월·12월에 바로 쓰는 서식. 2월에 확보해 두면 12월이 비지 않음.", dv:D.gi27, dr:"", drn:""}
+];
+
+/* ---------------- 실수 방지 12계명 ---------------- */
+var WARNS = [
+ {t:"시수는 84 / 90 / 67 세 숫자로 통일", b:"선발계획서에 교과 80시간·연 86시간·총 76시간(60.8시간)이 남아 있었고, 같은 해 운영계획서는 84시간·90시간·67시간이었습니다. 학부모가 읽는 안내장과 실제 운영이 어긋납니다.", e:"2026·2027학년도 선발계획서"},
+ {t:"교육비 계산식은 397,000÷2=198,500", b:"2025학년도 안내장은 1인당을 395,000원이라 써 놓고 바로 아래에서 385,000÷2=197,500원(2024년 금액)으로 계산했습니다.", e:"2025학년도 1·2학기 안내장"},
+ {t:"예산 네 항목의 합이 총액과 맞는지", b:"2026학년도 안내장은 산출물대회 항목을 600,000원으로 인쇄해 합이 7,880,000원이 되었는데 총액은 7,940,000원이었습니다. 660,000원이 맞습니다.", e:"2026학년도 1·2학기 안내장"},
+ {t:"2학기 문서에는 '2학기'라고 세 곳 모두", b:"2025학년도 2학기 안내장은 제목만 2학기이고 본문은 '1학기 납부 기한'이었고, 2026학년도는 제목까지 '1학기 교육비 납부'로 나갔습니다.", e:"2025·2026학년도 2학기 안내장"},
+ {t:"관련문서 번호는 그 기안의 앞 문서", b:"2026학년도 수료대상자 명단 보고와 수료식 물품 구입이 개강식(5465)을 가리키고 있었습니다. 수료식 계획(16484)이 맞습니다.", e:"2026 17223 · 16947"},
+ {t:"이전 연도가 남아 있지 않은지", b:"2027 설치 서류의 학운위 심의일이 '2025. 7월 중 예정'이었고, 2026 만족도 설문지에는 '2024년에 받은 영재교육', '2025년 영재교육을 받고 있는' 문구가 남아 있었습니다.", e:"2026 9727 · 17740"},
+ {t:"같은 행사는 시간이 하나", b:"2026 개강식 계획서는 14:30~16:30, 같은 날 가정통신문은 14:30~16:40, 특강 강사 협조 요청은 14:00~16:40이었습니다.", e:"2026 5465 · 5673"},
+ {t:"6월 설치·운영 승인 서류의 예산", b:"2027 설치 서류는 예산총액 8,700천원(물품 1,800·행사 600·기타 500)이었으나 실제 운영계획 예산은 7,940,000원(물품 1,200·행사 660·강연 280)이었습니다.", e:"2026 9727"},
+ {t:"예산표의 1인당 칸을 비우지 않기", b:"2026학년도 예산 발의서는 '계 (1인당 :'까지만 인쇄되어 1인당 397,000원이 빠져 있었습니다.", e:"2026 4868 발의안"},
+ {t:"학칙을 고치면 부칙에 시행일", b:"위원 임기를 1년에서 3년으로 바꾸면서 새 부칙을 넣지 않아, 가장 최근 부칙이 2022. 3. 8.로 남아 있었습니다.", e:"2026 운영계획서 학칙"},
+ {t:"운영기간은 4월~11월", b:"2026학년도 운영계획서 본문은 '4월부터 12월까지'인데 같은 해 기안문 요약표는 '2026년 4월~11월'이었습니다. 수료식이 11월입니다.", e:"2026 4566 · 기안문"},
+ {t:"발표 전 집계표 이중검증", b:"2025학년도에는 최종 발표를 앞두고 예비번호를 정정해 선정심사위원회를 다시 열었습니다(제7회·제8회). 회의록 일시도 2026년으로 잘못 적혀 있었습니다.", e:"2025 심사위원회 회의록"}
+];
+
+/* ---------------- 열람제한 14건 ---------------- */
+var LOCKS = [
+ ["2024","9775","[제출] 2024학년도 영재교육기관 운영 현황 점검 안내 및 자체점검표 제출","6월"],
+ ["2024","19349","[제출] 2025학년도 영재교육대상자 선발(12월 선발)기관 선발 사전점검표 제출","12월"],
+ ["2024","20291","2024학년도 영재성발달기록부 기록 작성 완료 보고","12월"],
+ ["2024","20437","[제출] 보안서 등 확인서(스캔본) 제출","12월"],
+ ["2025","9734","[제출] 2025학년도 영재교육기관 운영 현황 및 자체점검표","6월"],
+ ["2025","18171","2025학년도 영재성발달기록부 기록 작성 완료 보고","10~11월"],
+ ["2025","19393","[제출] 2026학년도 영재교육기관 선발 사전 점검표 제출","12월"],
+ ["2025","20402","[제출] 영재교육대상자 선발도구 보안서류 제출","12월"],
+ ["2026","9706","[제출] 2026학년도 영재교육기관 운영 현황 점검 안내 및 점검 자료 제출","6월"],
+ ["2026","17317","2026학년도 제2회 영재교육선정심사위원회 회의 결과 보고","11월"],
+ ["2026","17727","2026학년도 영재성발달기록부 기록 작성 완료 보고","10~11월"],
+ ["2026","17970","2026학년도 영재성발달기록부 기록 작성 완료 보고(수정)","10~11월"],
+ ["2026","18355","[제출] 2026학년도 영재학급 영재교육 만족도 조사 결과 제출","10~11월"],
+ ["2026","18229","2027 영재학급 모집 학교장 추천 명단(지원자 전원 추천)","11월"]
+];
+
+/* ---------------- 상태 ---------------- */
+var KEY="gifted2027.v1";
+var st={done:{},view:"cal",filter:"all",tab:"plan"};
+try{var raw=localStorage.getItem(KEY); if(raw){var s=JSON.parse(raw); st.done=s.done||{}; st.view=s.view||"cal"; st.filter=s.filter||"all";}}catch(e){}
+function save(){ try{localStorage.setItem(KEY,JSON.stringify({done:st.done,view:st.view,filter:st.filter}));}catch(e){} }
+
+var MONTHS=[["2027-03",2027,3,"2027년 3월"],["2027-04",2027,4,"2027년 4월"],["2027-05",2027,5,"2027년 5월"],
+ ["2027-06",2027,6,"2027년 6월"],["2027-07",2027,7,"2027년 7월"],["2027-08",2027,8,"2027년 8월"],
+ ["2027-09",2027,9,"2027년 9월"],["2027-10",2027,10,"2027년 10월"],["2027-11",2027,11,"2027년 11월"],
+ ["2027-12",2027,12,"2027년 12월"],["2028-01",2028,1,"2028년 1월"],["2028-02",2028,2,"2028년 2월"]];
+
+function ownerOk(it){
+  var f=st.filter;
+  if(f==="all") return true;
+  if(f==="warn") return !!it.c;
+  if(f==="todo") return !st.done[it.id];
+  if(f==="A") return it.o==="A"||it.o==="AB";
+  if(f==="B") return it.o==="B"||it.o==="AB";
+  return true;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+function itemHTML(it){
+  var cls = it.o==="B"?"b":(it.o==="AB"?"ab":"a");
+  var who = it.o==="A"?"영재 A":(it.o==="B"?"영재 B":"A·B 합동");
+  var whocls = it.o==="B"?"b":(it.o==="AB"?"ab":"a");
+  var mon = +it.m.split("-")[1];
+  var h = '<div class="item '+cls+(st.done[it.id]?' done':'')+'" id="c-'+it.id+'" data-id="'+it.id+'">';
+  h += '<div class="irow">';
+  h += '<div class="chk" role="checkbox" aria-checked="'+(st.done[it.id]?"true":"false")+'" data-chk="'+it.id+'" aria-label="완료 표시">'
+     + '<svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
+  h += '<div class="body">';
+  h += '<div class="line1"><span class="who '+whocls+'">'+who+'</span><span class="date">'+mon+'월 '+it.d+'일</span></div>';
+  h += '<p class="title">'+esc(it.t)+'</p>';
+  if(it.g) h += '<p class="gi"><b>기안</b> '+esc(it.g)+' <span style="color:var(--g500)">· '+esc(it.w)+'</span></p>';
+  else h += '<p class="gi"><span style="color:var(--g500)">'+esc(it.w)+'</span></p>';
+  if(it.c) h += '<div class="warnbox"><i>⚠️</i><div>'+esc(it.c)+'</div></div>';
+  h += '<div class="links">';
+  if(it.dv) h += '<a class="lnk primary" href="'+drv(it.dv)+'" target="_blank" rel="noopener">2027 초안 열기</a>';
+  if(it.dr) h += '<a class="lnk" href="'+drv(it.dr)+'" target="_blank" rel="noopener">2026 참고 · '+esc(it.drn)+'</a>';
+  h += '</div></div></div></div>';
+  return h;
+}
+
+function buildCalendar(){
+  var host=document.getElementById("calendar"); var out="";
+  MONTHS.forEach(function(m){
+    var key=m[0], y=m[1], mo=m[2];
+    var items=ITEMS.filter(function(it){return it.m===key && ownerOk(it);});
+    var all=ITEMS.filter(function(it){return it.m===key;});
+    var doneN=all.filter(function(it){return st.done[it.id];}).length;
+    out+='<section class="month"><div class="mhead"><h2>'+m[3]+'</h2><span class="cnt">'+(items.length)+'</span>'
+       + '<span class="done">'+(all.length?doneN+'/'+all.length+' 완료':'')+'</span></div>';
+    out+='<div class="cal"><div class="calhead"><div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div><div class="grid">';
+    var first=new Date(y,mo-1,1).getDay();
+    var last=new Date(y,mo,0).getDate();
+    for(var i=0;i<first;i++) out+='<div class="cell blank"></div>';
+    for(var d=1;d<=last;d++){
+      var wd=(first+d-1)%7;
+      var dayItems=items.filter(function(it){return it.d===d;});
+      var anyItem=all.filter(function(it){return it.d===d;});
+      var warnDay=dayItems.some(function(it){return !!it.c;});
+      var c="cell";
+      if(wd===0) c+=" sun";
+      if(dayItems.length) c+=" has"+(warnDay?" warnb":"");
+      out+='<div class="'+c+'"'+(dayItems.length?' data-day="'+key+'-'+d+'"':'')+'>'+d
+         +(dayItems.length?'<span class="dot"></span>':'')+'</div>';
+    }
+    out+='</div></div>';
+    if(items.length){ out+='<div class="items">'+items.map(itemHTML).join("")+'</div>'; }
+    else out+='<div style="margin:10px 2px;font-size:12.5px;color:var(--g500)">이 달에 해당하는 항목이 없습니다.</div>';
+    out+='</section>';
+  });
+  host.innerHTML=out;
+}
+
+function buildList(){
+  var host=document.getElementById("listview");
+  var shown=ITEMS.filter(ownerOk);
+  if(!shown.length){ host.innerHTML='<div class="lockhead" style="margin-top:14px"><p>조건에 맞는 항목이 없습니다.</p></div>'; return; }
+  var out="";
+  MONTHS.forEach(function(m){
+    var items=shown.filter(function(it){return it.m===m[0];});
+    if(!items.length) return;
+    out+='<div class="mhead" style="margin-top:18px"><h2>'+m[3]+'</h2><span class="cnt">'+items.length+'</span></div>';
+    out+='<div class="items">'+items.map(itemHTML).join("")+'</div>';
+  });
+  host.innerHTML=out;
+}
+
+function refreshProgress(){
+  var total=ITEMS.length, done=0,a=0,an=0,b=0,bn=0,w=0;
+  ITEMS.forEach(function(it){
+    if(st.done[it.id]) done++;
+    if(it.o==="A"||it.o==="AB"){an++; if(st.done[it.id])a++;}
+    if(it.o==="B"||it.o==="AB"){bn++; if(st.done[it.id])b++;}
+    if(it.c && !st.done[it.id]) w++;
+  });
+  document.getElementById("pbar").style.width=(total?done/total*100:0)+"%";
+  document.getElementById("ptxt").textContent=done+" / "+total+" 완료";
+  document.getElementById("pa").textContent=a+"/"+an;
+  document.getElementById("pb").textContent=b+"/"+bn;
+  document.getElementById("pw").textContent=w;
+  document.getElementById("shown").textContent="표시 "+ITEMS.filter(ownerOk).length+"개";
+}
+
+function render(){
+  buildCalendar(); buildList(); refreshProgress();
+  document.getElementById("calendar").classList.toggle("hide",st.view!=="cal");
+  document.getElementById("listview").classList.toggle("hide",st.view!=="list");
+  document.querySelectorAll("#viewtoggle button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===st.view?"true":"false");});
+  document.querySelectorAll("#filters .chip").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.f===st.filter?"true":"false");});
+}
+
+/* events */
+document.getElementById("filters").addEventListener("click",function(e){
+  var b=e.target.closest(".chip"); if(!b) return; st.filter=b.dataset.f; save(); render();
+});
+document.getElementById("viewtoggle").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return; st.view=b.dataset.v; save(); render();
+});
+document.addEventListener("click",function(e){
+  var c=e.target.closest("[data-chk]");
+  if(c){ var id=c.dataset.chk; st.done[id]=!st.done[id]; save();
+    var card=c.closest(".item"); if(card) card.classList.toggle("done",!!st.done[id]);
+    c.setAttribute("aria-checked",st.done[id]?"true":"false"); refreshProgress(); return; }
+  var day=e.target.closest("[data-day]");
+  if(day){
+    var k=day.dataset.day, parts=k.split("-"), mm=parts[0]+"-"+parts[1], dd=+parts[2];
+    if(st.view!=="cal"){ st.view="cal"; render(); }
+    var target=ITEMS.filter(function(it){return it.m===mm && it.d===dd && ownerOk(it);})[0];
+    if(target){ var el=document.getElementById("c-"+target.id); if(el){ el.scrollIntoView({behavior:"smooth",block:"center"}); el.classList.add("flash"); setTimeout(function(){el.classList.remove("flash");},1000);} }
+    else { var el2=document.getElementById("calendar"); /* 필터로 가려진 날 */ }
+  }
+});
+document.getElementById("reset").addEventListener("click",function(e){
+  e.preventDefault();
+  if(confirm("완료 표시를 모두 지울까요?")){ st.done={}; save(); render(); }
+});
+document.querySelector("nav.tabs").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  st.tab=b.dataset.t;
+  document.querySelectorAll("nav.tabs button").forEach(function(x){x.setAttribute("aria-selected",x.dataset.t===st.tab?"true":"false");});
+  ["plan","warn","lock"].forEach(function(t){
+    document.getElementById("tab-"+t).classList.toggle("hide",t!==st.tab);
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+/* static lists */
+document.getElementById("warnlist").innerHTML=WARNS.map(function(w,i){
+  return '<div class="wcard"><h3><span class="wnum">'+(i+1)+'</span>'+esc(w.t)+'</h3><p>'+esc(w.b)+'</p><span class="ev">근거 · '+esc(w.e)+'</span></div>';
+}).join("");
+document.getElementById("lockbody").innerHTML=LOCKS.map(function(r){
+  return '<tr><td class="n">'+r[0]+'</td><td class="n">'+r[1]+'</td><td>'+esc(r[2])+'</td><td class="n">'+r[3]+'</td></tr>';
+}).join("");
+
+render();
+
+/* service worker */
+if("serviceWorker" in navigator){
+  window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+}
+</script>
+</body>
+</html>

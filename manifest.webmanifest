@@ -1,0 +1,17 @@
+{
+  "name": "2027 영재 업무 마스터플랜",
+  "short_name": "영재 2027",
+  "description": "2027학년도 문원초 영재학급 업무를 월별로 확인하는 달력형 체크리스트",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f8fa",
+  "theme_color": "#3182f6",
+  "lang": "ko",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
