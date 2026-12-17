@@ -578,6 +578,8 @@ document.querySelector("nav.tabs").addEventListener("click",function(e){
   ["plan","warn","lock"].forEach(function(t){
     document.getElementById("tab-"+t).classList.toggle("hide",t!==st.tab);
   });
+  var stk=document.querySelector(".stick");
+  if(stk) stk.classList.toggle("hide",st.tab!=="plan");
   window.scrollTo({top:0,behavior:"smooth"});
 });
 
