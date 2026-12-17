@@ -1,5 +1,5 @@
 /* 2027 영재 업무 마스터플랜 - shell cache */
-var CACHE = "gifted-2027-v5";
+var CACHE = "gifted-2027-v6";
 var ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", function (e) {
